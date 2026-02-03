@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>休養インストラクター 佐々木知広 | ささき接骨院</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #ffffff;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* 統一されたコンテナ */
+        .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ヘッダー */
+        header {
+            background: linear-gradient(135deg, #0d3d5c 0%, #1a5490 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* ヒーロー */
+        .hero {
+            background: linear-gradient(135deg, #0d3d5c 0%, #1a5490 50%, #2d6ba6 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero-content {
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .badges {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,107,53,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        /* セクション共通 */
+        section {
+            padding: 60px 0;
+            width: 100%;
+        }
+
+        .section-content {
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: #0d3d5c;
+        }
+
+        .section-intro {
+            text-align: center;
+            font-size: 15px;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+        }
+
+        /* プロフィール */
+        .profile {
+            background: #f8fbff;
+        }
+
+        .profile-image {
+            width: 90%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(13,61,92,0.2);
+            margin: 0 auto 30px auto;
+            display: block;
+        }
+
+        .profile-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #0d3d5c;
+        }
+
+        .profile-subtitle {
+            font-size: 18px;
+            color: #ff6b35;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .profile-content h4 {
+            font-size: 18px;
+            margin: 25px 0 15px 0;
+            color: #0d3d5c;
+            border-left: 4px solid #ff6b35;
+            padding-left: 10px;
+        }
+
+        .profile-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .profile-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .profile-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .tag {
+            background: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            box-shadow: 0 2px 10px rgba(45,107,166,0.15);
+            border: 1px solid #e3f2fd;
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            margin-top: 20px;
+        }
+
+        .btn-line {
+            background: linear-gradient(135deg, #06C755 0%, #00B900 100%);
+            color: white;
+            margin-top: 15px;
+        }
+
+        /* 講座内容 */
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(13,61,92,0.1);
+            border-top: 5px solid #ff6b35;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #0d3d5c;
+        }
+
+        .service-tagline {
+            color: #ff6b35;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .service-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+            word-wrap: break-word;
+        }
+
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+            color: white;
+        }
+
+        .pricing-note {
+            background: #f8fbff;
+            padding: 25px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            border: 2px solid #e3f2fd;
+        }
+
+        .pricing-note p {
+            font-size: 14px;
+        }
+
+        /* 実績 */
+        .achievements {
+            background: #f8fbff;
+        }
+
+        .achievement-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(13,61,92,0.1);
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .achievement-image {
+            width: 90%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 15px;
+            margin: 0 auto 15px auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .achievement-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .achievement-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #0d3d5c;
+        }
+
+        .achievement-card p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* お問い合わせ */
+        .contact {
+            background: linear-gradient(135deg, #0d3d5c 0%, #1a5490 100%);
+            color: white;
+        }
+
+        .contact .section-title,
+        .contact .section-intro {
+            color: white;
+        }
+
+        .contact-box {
+            background: rgba(255,255,255,0.15);
+            padding: 25px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .contact-box h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+        }
+
+        .contact-label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .contact-value {
+            display: block;
+            font-size: 16px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .qr-code {
+            max-width: 150px;
+            width: 100%;
+            border-radius: 15px;
+            margin: 15px auto;
+            display: block;
+        }
+
+        /* フッター */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer .container {
+            padding: 0 20px;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>休養インストラクター<br>佐々木知広</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ヒーロー -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>正しく休めば、<br>パフォーマンスは<br>劇的に変わる</h2>
+            <p>科学的休養で、組織と個人の可能性を最大化する休養のプロフェッショナル</p>
+            
+            <div class="badges">
+                <span class="badge">📺 NHK Eテレ出演</span>
+                <span class="badge">🇩🇪 ドイツ公的認定ZPP</span>
+                <span class="badge">🥋 柔道整復師</span>
+                <span class="badge">🏥 ささき接骨院 院長</span>
+                <span class="badge">📍 横浜市・関東圏中心に活動</span>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">講座のお問い合わせ</a>
+                <a href="#services" class="btn btn-outline">講座内容を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- プロフィール -->
+    <section class="profile" id="profile">
+        <div class="section-content">
+            <h2 class="section-title">Profile</h2>
+            <p class="section-intro">NHK出演実績 × 日本初ドイツ公的認定プログラム × 柔道整復師の臨床経験</p>
+            
+            <img src="profile.jpg" alt="佐々木知広" class="profile-image">
+            
+            <div class="profile-content">
+                <h3>休養インストラクター 佐々木 知広</h3>
+                <p class="profile-subtitle">横浜市にあるささき接骨院 院長</p>
+                
+                <h4>保有資格・認定</h4>
+                <ul class="profile-list">
+                    <li>休養インストラクター</li>
+                    <li>休養士</li>
+                    <li>ドイツ公的プログラム セクション20ZPP予防医療認定コース取得</li>
+                    <li>柔道整復師</li>
+                    <li>羽田野式認定院</li>
+                </ul>
+
+                <h4>地域活動・社会貢献</h4>
+                <ul class="profile-list">
+                    <li>港南区災害時協力隊</li>
+                    <li>横浜市スポーツ推進委員</li>
+                    <li>子ども食堂リーダー</li>
+                    <li>春日獅子舞保存会 雷音 立ち上げメンバー</li>
+                </ul>
+
+                <h4>専門分野</h4>
+                <div class="tags">
+                    <span class="tag">休養学</span>
+                    <span class="tag">メンタルヘルス</span>
+                    <span class="tag">未病対策</span>
+                    <span class="tag">プレゼンティズム・アブセンティズム改善</span>
+                    <span class="tag">パフォーマンス向上</span>
+                    <span class="tag">怪我をしにくい身体づくり・生活改善</span>
+                </div>
+
+                <a href="https://www.instagram.com/sasakikyuuyou" target="_blank" class="btn btn-instagram">
+                    📷 Instagram
+                </a>
+
+                <a href="https://lin.ee/GTIBHtY" target="_blank" class="btn btn-line">
+                    📱 LINE公式アカウント
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 講座内容 -->
+    <section class="services" id="services">
+        <div class="section-content">
+            <h2 class="section-title">講座内容</h2>
+            <p class="section-intro">対象者に合わせた、科学的根拠に基づく休養プログラムを提供します</p>
+
+            <div class="service-card">
+                <div class="service-icon">🏫</div>
+                <h3>教育機関向け</h3>
+                <p class="service-tagline">教職員のバーンアウトを、休養学で防ぐ</p>
+                <ul class="service-list">
+                    <li>教職員向け休養講座</li>
+                    <li>子どもと保護者向け休養教育</li>
+                    <li>学校全体での休養プログラム導入支援</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏢</div>
+                <h3>企業向け</h3>
+                <p class="service-tagline">プレゼンティズム・アブセンティズムから組織を守る</p>
+                <ul class="service-list">
+                    <li>プレゼンティズム・アブセンティズム対策研修</li>
+                    <li>パフォーマンス向上プログラム</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏛️</div>
+                <h3>自治体・地域向け</h3>
+                <p class="service-tagline">地域の健康を支える休養メソッド</p>
+                <ul class="service-list">
+                    <li>市民向け健康講座</li>
+                    <li>未病対策セミナー</li>
+                    <li>地域イベントでの健康プログラム</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👤</div>
+                <h3>個人向け</h3>
+                <p class="service-tagline">あなたに合った、本当の休み方を</p>
+                <ul class="service-list">
+                    <li>個別休養セッション</li>
+                    <li>小グループ講座</li>
+                    <li>オンライン相談</li>
+                </ul>
+                <a href="#contact" class="btn btn-secondary">お問い合わせ</a>
+            </div>
+
+            <div class="pricing-note">
+                <p><strong>料金について：</strong>講座内容・時間・対象者数により異なります。まずはお気軽にお問い合わせください。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 実績 -->
+    <section class="achievements" id="achievements">
+        <div class="section-content">
+            <h2 class="section-title">実績</h2>
+            
+            <div class="achievement-card">
+                <img src="nhk.jpg" alt="NHK出演" class="achievement-image">
+                <div class="achievement-icon">📺</div>
+                <h3>メディア出演</h3>
+                <p><strong>NHK Eテレ「阿佐ヶ谷アパートメント」</strong><br>休養インストラクターとして出演</p>
+            </div>
+
+            <div class="achievement-card">
+                <img src="youtube.jpg" alt="YouTube出演" class="achievement-image">
+                <div class="achievement-icon">🎥</div>
+                <h3>YouTube出演</h3>
+                <p><strong>痛み解決！カラダ回復チャンネル（CMCGROUP）</strong><br>コラボ出演<br>休養と身体のケアについて解説</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">🏬</div>
+                <h3>商業施設でのイベント</h3>
+                <p><strong>親子ストレッチ講座</strong><br>駅商業施設にて実施<br>地域住民の健康増進に貢献</p>
+            </div>
+
+            <div class="achievement-card">
+                <div class="achievement-icon">🏃</div>
+                <h3>地域イベント</h3>
+                <p><strong>かけっこ教室を開催</strong><br>子どもたちの運動能力向上をサポート</p>
+            </div>
+
+            <div class="achievement-card">
+                <img src="recovery.jpg" alt="リカバリー協会紹介" class="achievement-image">
+                <div class="achievement-icon">✨</div>
+                <h3>リカバリー協会紹介</h3>
+                <p><strong>休養士・休養インストラクター 佐々木知広 先生</strong><br>リカバリー協会ホームページにて紹介<br><a href="https://www.recovery.or.jp/activities/no001/" target="_blank" style="color: #ff6b35; text-decoration: underline;">紹介記事を見る →</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section class="contact" id="contact">
+        <div class="section-content">
+            <h2 class="section-title">お問い合わせ</h2>
+            <p class="section-intro">講座のご依頼・ご相談は、以下のフォームまたはメールにてお気軽にお問い合わせください</p>
+
+            <div class="contact-box">
+                <h3>直接のお問い合わせ</h3>
+                <div class="contact-item">
+                    <span class="contact-label">📧 メール</span>
+                    <a href="mailto:sasakisetukotuin@yahoo.ne.jp" class="contact-value">sasakisetukotuin@yahoo.ne.jp</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">📱 LINE公式アカウント</span>
+                    <a href="https://lin.ee/GTIBHtY" target="_blank" class="contact-value">LINEで気軽にお問い合わせ</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">📷 Instagram</span>
+                    <a href="https://www.instagram.com/sasakikyuuyou" target="_blank" class="contact-value">@sasakikyuuyou</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">🏥 ささき接骨院</span>
+                    <span class="contact-value">横浜市港南区</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-label">📍 活動エリア</span>
+                    <span class="contact-value">横浜市・関東圏中心（その他地域もご相談ください）</span>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <p style="margin-bottom: 15px;"><strong>SNSでもお気軽にどうぞ</strong></p>
+                    <a href="https://www.instagram.com/sasakikyuuyou" target="_blank" class="btn btn-instagram" style="margin-bottom: 15px;">
+                        📷 Instagram
+                    </a>
+                    <a href="https://lin.ee/GTIBHtY" target="_blank" class="btn btn-line">
+                        📱 LINE公式アカウント
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h3>お問い合わせフォーム</h3>
+                <p style="margin-bottom: 20px; font-size: 14px;">以下のボタンから、Googleフォームでお問い合わせいただけます</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSepTcv5ac-f0DWzFvCrV8J949KJ_fZVsML4BTnnbC4mZNCDbA/viewform" target="_blank" class="btn btn-primary">お問い合わせフォームを開く</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 休養インストラクター 佐々木知広 / ささき接骨院<br>All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
